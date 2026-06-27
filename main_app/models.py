@@ -1,0 +1,12 @@
+from django.db import models
+
+
+class ContactMessage(models.Model):
+    name = models.CharField(max_length=100,verbose_name='نام کاربر')
+    email = models.EmailField(verbose_name='ایمیل')
+    subject = models.CharField(max_length=200, blank=True,verbose_name='موضوع')
+    message = models.TextField(verbose_name='متن پیام')
+    created_at = models.DateTimeField(auto_now_add=True,verbose_name='زمان ثبت پیام')
+
+    def __str__(self):
+        return f'{self.name} - {self.email}'

@@ -1,0 +1,33 @@
+<form method="post" action="{% url 'contact' %}">
+    {% csrf_token %}
+
+    <div class="row">
+
+        <div class="form-group col-md-6">
+            <label>نام</label>
+            <input type="text" name="name" class="form-control" required>
+        </div>
+
+        <div class="form-group col-md-6">
+            <label>ایمیل شما</label>
+            <input type="email" name="email" class="form-control" required>
+        </div>
+
+        <div class="form-group col-md-12">
+            <label>موضوع</label>
+            <input type="text" name="subject" class="form-control">
+        </div>
+
+        <div class="form-group col-md-12">
+            <label>پیغام شما</label>
+            <textarea name="message" rows="6" class="form-control" required></textarea>
+        </div>
+
+        <div class="col-md-12 text-center">
+            <button type="submit" class="btn_one">
+                ارسال پیام
+            </button>
+        </div>
+
+    </div>
+</form>
